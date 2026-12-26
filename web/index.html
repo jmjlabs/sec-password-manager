@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sec-password-manager — PBKDF2 + ChaCha20 AEAD Credential Vault | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // Category 7 — Security &amp; Crypto (Java 25 + TeaVM)</div>
+      <h1>sec-password-manager</h1>
+      <p class="subtitle">Authenticated local credential vault (<code>JMPM</code> binary envelope) combining RFC 2898 PBKDF2-HMAC-SHA256 key derivation, RFC 8439 ChaCha20 stream encryption, AAD header binding, and constant-time HMAC-SHA256 tag verification in TeaVM Java.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting TeaVM Java Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>Master Key &amp; Vault Operations</span>
+        <span>JMPM AEAD Envelope</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" data-action="unlock">Unlock &amp; Inspect</button>
+        <button type="button" data-action="add">Generate &amp; Seal Entry</button>
+        <button type="button" data-action="wrong">Test Wrong Master Key</button>
+        <button type="button" data-action="tamper">Flip 1 Bit (AEAD Trap)</button>
+        <button type="button" data-action="reset">Reset Vault</button>
+      </div>
+
+      <div class="field-group">
+        <label for="masterKey">Master Passphrase</label>
+        <input id="masterKey" type="text" value="kochi-master-vault-2026!" />
+      </div>
+
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="svcName">New Service Name</label>
+          <input id="svcName" type="text" value="cloudflare-edge" />
+        </div>
+        <div class="field-group">
+          <label for="usrName">Account Username</label>
+          <input id="usrName" type="text" value="jinto@jmjlabs.io" />
+        </div>
+      </div>
+
+      <button id="addPrimaryBtn" type="button" class="btn-primary">Generate Secret &amp; Re-Seal AEAD Vault</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>AEAD Envelope &amp; Decrypted Entries</span>
+        <span id="vaultBadge">Sealed</span>
+      </div>
+
+      <div id="terminalOut" class="terminal-box">Waiting for TeaVM AOT Java runtime...</div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Stored Secrets</div>
+          <div id="mCount" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Envelope Bytes</div>
+          <div id="mBytes" class="metric-val">0</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">PBKDF2 Rounds</div>
+          <div id="mIters" class="metric-val">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/sec-password-manager">github.com/jmjlabs/sec-password-manager</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script src="./teavm.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
